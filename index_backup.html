@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nguyễn Tiến Dũng - Profile</title>
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts - SF Pro Display Alternative -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ===== BIẾN CSS - DỄ CHỈNH SỬA ===== */
+        :root {
+            --bg-color: #0f1419;
+            --text-color: #ffffff;
+            --glass-bg: rgba(15, 23, 42, 0.75);
+            --glass-border: rgba(148, 163, 184, 0.3);
+            --rain-color: rgba(255, 255, 255, 0.8);
+            --shadow: rgba(0, 0, 0, 0.5);
+        }
+        
+        [data-theme="dark"] {
+            --bg-color: #0f1419;
+            --text-color: #ffffff;
+            --glass-bg: rgba(15, 23, 42, 0.75);
+            --glass-border: rgba(148, 163, 184, 0.3);
+            --rain-color: rgba(255, 255, 255, 0.8);
+            --shadow: rgba(0, 0, 0, 0.5);
+        }
+        
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 50%, #450a0a 100%);
+            background-attachment: fixed;
+            color: var(--text-color);
+            transition: background 0.3s, color 0.3s;
+            overflow-x: hidden;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        
+        /* ===== RAIN EFFECT CANVAS ===== */
+        #rainCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        /* ===== BẢO VỆ NỘI DUNG KHI MỞ DEVTOOLS ===== */
+        .protected-content {
+            opacity: 1;
+            transition: opacity 0.3s ease, filter 0.3s ease;
+        }
+        
+        body.devtools-open .protected-content {
+            opacity: 0 !important;
+            pointer-events: none !important;
+            user-select: none !important;
+            filter: blur(20px) !important;
+        }
+        
+        .protected-content * {
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        
+        /* ===== DARK MODE TOGGLE - ẨN ===== */
+        .theme-toggle {
+            display: none;
+        }
+        
+        /* ===== CONTAINER CHÍNH ===== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+            min-height: 100vh;
+        }
+        
+        /* ===== HEADER/PROFILE CARD ===== */
+        .sidebar {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 50px 40px;
+            text-align: center;
+            box-shadow: 0 8px 32px var(--shadow);
+            margin-bottom: 40px;
+        }
+        
+        .avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 3px solid rgba(168, 85, 247, 0.5);
+            margin: 0 auto 20px;
+            object-fit: cover;
+            box-shadow: 0 0 40px rgba(168, 85, 247, 0.6), 0 0 80px rgba(236, 72, 153, 0.4);
+            animation: glow 3s ease-in-out infinite;
+        }
+        
+        @keyframes glow {
+            0%, 100% {
+                box-shadow: 0 0 40px rgba(168, 85, 247, 0.6), 0 0 80px rgba(236, 72, 153, 0.4);
+            }
+            50% {
+                box-shadow: 0 0 60px rgba(168, 85, 247, 0.8), 0 0 100px rgba(236, 72, 153, 0.6);
+            }
+        }
+        
+        .sidebar h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .discord-name {
+            font-size: 14px;
+            color: #94a3b8;
+            margin-bottom: 30px;
+        }
+        
+        .social-links {
+            display: flex;
+            flex-direction: row;
+            gap: 12px;
+            justify-content: center;
+        }
+        
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text-color);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .social-link:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 25px rgba(168, 85, 247, 0.4);
+            border-color: rgba(168, 85, 247, 0.6);
+        }
+        
+        .social-link i {
+            font-size: 20px;
+        }
+        
+        /* ===== CONTENT ===== */
+        .content {
+            width: 100%;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            font-weight: 700;
+            margin: 60px 0 40px;
+        }
+        
+        .section {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 20px var(--shadow);
+        }
+        
+        .section h2 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        /* ===== GIỚI THIỆU ===== */
+        .intro p {
+            font-size: 17px;
+            line-height: 1.8;
+            color: var(--text-color);
+            opacity: 0.9;
+        }
+        
+        /* ===== KỸ NĂNG GRID ===== */
+        .skills {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .skill-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 30px 20px;
+            transition: all 0.3s;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .skill-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .skill-card.visible:hover {
+            transform: translateY(-5px) !important;
+            box-shadow: 0 10px 30px var(--shadow);
+            border-color: rgba(168, 85, 247, 0.5);
+        }
+        
+        .skill-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+        
+        .skill-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #ffffff;
+        }
+        
+        .skill-desc {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #e2e8f0;
+        }
+        
+        /* ===== DỰ ÁN GRID ===== */
+        .projects-section {
+            margin-top: 40vh;
+        }
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+        
+        .project-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 20px;
+            transition: all 0.3s;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .project-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .project-card.visible:hover {
+            transform: translateY(-5px) !important;
+            box-shadow: 0 10px 30px var(--shadow);
+        }
+        
+        .project-image {
+            display: none;
+        }
+        
+        .project-info {
+            padding: 0;
+        }
+        
+        .project-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .project-desc {
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+        
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .tech-tag {
+            padding: 5px 12px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            font-size: 12px;
+        }
+        
+        .project-links {
+            display: none;
+        }
+        
+        /* ===== MODAL LIGHTBOX ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            animation: scaleIn 0.3s;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            font-size: 40px;
+            color: white;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .modal-close:hover {
+            transform: scale(1.2) rotate(90deg);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes scaleIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        
+        /* ===== RESPONSIVE ===== */
+        @media (min-width: 768px) {
+            .projects-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                max-width: 100%;
+                position: relative;
+                top: 0;
+            }
+            
+            .social-links {
+                flex-direction: row;
+                justify-content: center;
+            }
+            
+            .theme-toggle {
+                top: 10px;
+                right: 10px;
+                width: 45px;
+                height: 45px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Canvas hiệu ứng mưa (LUÔN HIỂN THỊ) -->
+    <canvas id="rainCanvas"></canvas>
+    
+    <!-- NỘI DUNG BẢO VỆ - ẨN KHI MỞ DEVTOOLS -->
+    <div class="protected-content">
+        <!-- Nút toggle Dark/Light Mode -->
+        <div class="theme-toggle" id="themeToggle">
+            <i class="fas fa-moon"></i>
+        </div>
+        
+        <div class="container">
+        <!-- PROFILE HEADER -->
+        <header class="sidebar">
+            <img src="anh.png" alt="Avatar" class="avatar" id="avatarImg" onerror="this.src='https://i.pravatar.cc/150'">
+            <h1>Nguyễn Tiến Dũng</h1>
+            <p class="discord-name">Vibe Code làm vì đam mê</p>
+            <p style="margin: 15px 0; color: #94a3b8; font-size: 14px;"></p>
+            
+            <div class="social-links">
+                <a href="https://www.facebook.com/tien.dung.nguyen.2008/" target="_blank" class="social-link" title="Facebook">
+                    <i class="fab fa-facebook"></i>
+                </a>
+                <a href="https://discord.gg/hcj93phcUz" target="_blank" class="social-link" title="Discord">
+                    <i class="fab fa-discord"></i>
+                </a>
+                <a href="https://github.com/hahuykhoi" target="_blank" class="social-link" title="GitHub">
+                    <i class="fab fa-github"></i>
+                </a>
+            </div>
+        </header>
+        
+        <!-- CONTENT -->
+        <main class="content">
+            <!-- Section Title -->
+            <h2 class="section-title">Chuyên Môn & Kỹ Năng</h2>
+            
+            <!-- Kỹ năng Grid -->
+            <div class="skills">
+                <div class="skill-card">
+                    <div class="skill-icon">🚀</div>
+                    <h3 class="skill-name">Full-Stack Development</h3>
+                    <p class="skill-desc">Xây dựng ứng dụng web hoàn chỉnh từ front-end đến back-end với kiến trúc hiện đại và hiệu suất tối ưu.</p>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-icon">🎨</div>
+                    <h3 class="skill-name">UI/UX Design</h3>
+                    <p class="skill-desc">Thiết kế giao diện người dùng đẹp mắt, trực quan với lối nghiên cứu mượt mà và tuyệt đẹp.</p>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-icon">⚡</div>
+                    <h3 class="skill-name">Performance Optimization</h3>
+                    <p class="skill-desc">Tối ưu hóa tốc độ và hiệu suất ứng dụng, mang đến trải nghiệm siêu nhanh cho người dùng.</p>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-icon">🔧</div>
+                    <h3 class="skill-name">Problem Solving</h3>
+                    <p class="skill-desc">Giải quyết mọi thách thức kỹ thuật với tư duy logic và phương pháp tiếp cận sáng tạo.</p>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-icon">📱</div>
+                    <h3 class="skill-name">Responsive Design</h3>
+                    <p class="skill-desc">Phát triển giao diện hoàn hảo trên mọi thiết bị từ mobile đến desktop với UX nhất quán.</p>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-icon">💡</div>
+                    <h3 class="skill-name">Innovation & Creativity</h3>
+                    <p class="skill-desc">Luôn cập nhật công nghệ mới nhất và áp dụng giải pháp đột phá vào từng dự án.</p>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-icon">🤖</div>
+                    <h3 class="skill-name">AI-Powered Development</h3>
+                    <p class="skill-desc">Tận dụng sức mạnh AI và automation để tối ưu quy trình phát triển, làm việc thông minh hơn chứ không chỉ chăm chỉ hơn.</p>
+                </div>
+            </div>
+            
+            <!-- Dự án -->
+            <section class="section projects-section">
+                <h2>Dự án nổi bật</h2>
+                <div class="projects-grid">
+                    <!-- Dự án 1 -->
+                    <div class="project-card">
+                        <div class="project-info">
+                            <h3 class="project-title">Todo App</h3>
+                            <p class="project-desc">Ứng dụng quản lý công việc hiện đại với tính năng đồng bộ thời gian thực và giao diện thân thiện.</p>
+                            <div class="project-tech">
+                                <span class="tech-tag">React</span>
+                                <span class="tech-tag">Firebase</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Dự án 2 -->
+                    <div class="project-card">
+                        <div class="project-info">
+                            <h3 class="project-title">Chatbot AI</h3>
+                            <p class="project-desc">Chatbot thông minh hỗ trợ hỏi đáp tự động, tích hợp machine learning để hiểu ngữ cảnh.</p>
+                            <div class="project-tech">
+                                <span class="tech-tag">Python</span>
+                                <span class="tech-tag">Flask</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Dự án 3 -->
+                    <div class="project-card">
+                        <div class="project-info">
+                            <h3 class="project-title">Portfolio 3D</h3>
+                            <p class="project-desc">Portfolio cá nhân với hiệu ứng 3D đẹp mắt sử dụng WebGL, tạo trải nghiệm người dùng độc đáo.</p>
+                            <div class="project-tech">
+                                <span class="tech-tag">Three.js</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Sẵn Sàng Hợp Tác -->
+            <section class="section" style="text-align: center; margin-top: 60px;">
+                <h2 style="font-size: 28px; margin-bottom: 15px;">👋 Sẵn Sàng Hợp Tác</h2>
+                <p style="color: #94a3b8; font-size: 15px; line-height: 1.8;">Đang tìm kiếm những developer tài năng cho dự án của bạn?</p>
+                <p style="color: #94a3b8; font-size: 15px; line-height: 1.8;">Hãy liên lạc, chúng ta có thể cùng nhau tạo ra điều tuyệt vời!</p>
+            </section>
+            
+            <!-- Footer -->
+            <footer style="text-align: center; padding: 40px 0 20px; color: #64748b; font-size: 13px; margin-top: 60px;">
+                <p>© 2025 Tiendung. All rights reserved. Mõm hết trừ kỹ năng cuối cùng,source cháu mtien</p>
+            </footer>
+        </main>
+    </div>
+    </div> <!-- Đóng protected-content -->
+    
+    <!-- MODAL LIGHTBOX -->
+    <div class="modal" id="imageModal">
+        <span class="modal-close" onclick="closeModal()">&times;</span>
+        <img src="" alt="Project Image" class="modal-content" id="modalImage">
+    </div>
+    
+    <script>
+        // ===== RAIN EFFECT =====
+        const canvas = document.getElementById('rainCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        
+        const raindrops = [];
+        const raindropCount = 100;
+        
+        // Tạo giọt mưa
+        class Raindrop {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.length = Math.random() * 20 + 10;
+                this.speed = Math.random() * 3 + 2;
+                this.opacity = Math.random() * 0.5 + 0.2;
+            }
+            
+            update() {
+                this.y += this.speed;
+                if (this.y > canvas.height) {
+                    this.y = -this.length;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+            
+            draw() {
+                const theme = document.documentElement.getAttribute('data-theme');
+                const color = theme === 'dark' 
+                    ? `rgba(150, 150, 150, ${this.opacity})` 
+                    : `rgba(255, 255, 255, ${this.opacity})`;
+                
+                ctx.strokeStyle = color;
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(this.x, this.y);
+                ctx.lineTo(this.x, this.y + this.length);
+                ctx.stroke();
+            }
+        }
+        
+        // Khởi tạo giọt mưa
+        for (let i = 0; i < raindropCount; i++) {
+            raindrops.push(new Raindrop());
+        }
+        
+        // Animation loop
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            raindrops.forEach(drop => {
+                drop.update();
+                drop.draw();
+            });
+            
+            requestAnimationFrame(animate);
+        }
+        
+        animate();
+        
+        // Resize canvas
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+        
+        // ===== DARK MODE TOGGLE =====
+        const themeToggle = document.getElementById('themeToggle');
+        const html = document.documentElement;
+        const icon = themeToggle.querySelector('i');
+        
+        // Kiểm tra theme đã lưu hoặc prefers-color-scheme
+        const savedTheme = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        
+        if (savedTheme) {
+            html.setAttribute('data-theme', savedTheme);
+            icon.className = savedTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+        } else if (prefersDark) {
+            html.setAttribute('data-theme', 'dark');
+            icon.className = 'fas fa-sun';
+        }
+        
+        // Toggle theme
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            icon.className = newTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+        });
+        
+        // ===== LIGHTBOX MODAL =====
+        const modal = document.getElementById('imageModal');
+        const modalImage = document.getElementById('modalImage');
+        
+        function openModal(src) {
+            modal.classList.add('active');
+            modalImage.src = src;
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeModal() {
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Đóng modal khi click ngoài ảnh
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+        
+        // ===== PHÁT HIỆN DEVTOOLS (F12) =====
+        function detectDevTools() {
+            const threshold = 160;
+            
+            function check() {
+                const widthThreshold = window.outerWidth - window.innerWidth > threshold;
+                const heightThreshold = window.outerHeight - window.innerHeight > threshold;
+                const orientation = widthThreshold ? 'vertical' : 'horizontal';
+                
+                if (widthThreshold || heightThreshold) {
+                    document.body.classList.add('devtools-open');
+                } else {
+                    document.body.classList.remove('devtools-open');
+                }
+            }
+            
+            // Kiểm tra mỗi 500ms
+            setInterval(check, 500);
+            
+            // Kiểm tra khi resize
+            window.addEventListener('resize', check);
+            
+            // Kiểm tra ngay lập tức
+            check();
+        }
+        
+        // Khởi động phát hiện DevTools
+        detectDevTools();
+        
+        // ===== CHỐNG COPY, RIGHT-CLICK, CTRL+U, F12 =====
+        
+        // Chặn right-click (context menu)
+        document.addEventListener('contextmenu', (e) => {
+            e.preventDefault();
+            return false;
+        });
+        
+        // Chặn các phím tắt nguy hiểm
+        document.addEventListener('keydown', (e) => {
+            // Đóng modal bằng phím ESC
+            if (e.key === 'Escape' && modal.classList.contains('active')) {
+                closeModal();
+                return;
+            }
+            
+            // Chặn F12 (DevTools)
+            if (e.key === 'F12' || e.keyCode === 123) {
+                e.preventDefault();
+                return false;
+            }
+            
+            // Chặn Ctrl+U (View Source)
+            if (e.ctrlKey && (e.key === 'u' || e.key === 'U')) {
+                e.preventDefault();
+                return false;
+            }
+            
+            // Chặn Ctrl+Shift+I (Inspect)
+            if (e.ctrlKey && e.shiftKey && (e.key === 'i' || e.key === 'I')) {
+                e.preventDefault();
+                return false;
+            }
+            
+            // Chặn Ctrl+Shift+J (Console)
+            if (e.ctrlKey && e.shiftKey && (e.key === 'j' || e.key === 'J')) {
+                e.preventDefault();
+                return false;
+            }
+            
+            // Chặn Ctrl+Shift+C (Inspect Element)
+            if (e.ctrlKey && e.shiftKey && (e.key === 'c' || e.key === 'C')) {
+                e.preventDefault();
+                return false;
+            }
+            
+            // Chặn Ctrl+C (Copy)
+            if (e.ctrlKey && (e.key === 'c' || e.key === 'C') && !e.shiftKey) {
+                e.preventDefault();
+                return false;
+            }
+            
+            // Chặn Ctrl+A (Select All)
+            if (e.ctrlKey && (e.key === 'a' || e.key === 'A')) {
+                e.preventDefault();
+                return false;
+            }
+        });
+        
+        // Chặn copy event
+        document.addEventListener('copy', (e) => {
+            e.preventDefault();
+            return false;
+        });
+        
+        // Chặn select/drag
+        document.addEventListener('selectstart', (e) => {
+            if (e.target.closest('.protected-content')) {
+                e.preventDefault();
+                return false;
+            }
+        });
+        
+        // ===== SCROLL ANIMATION - FADE IN ELEMENTS =====
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, index * 100); // Delay dần cho mỗi card
+                }
+            });
+        }, observerOptions);
+        
+        // Quan sát tất cả skill cards và project cards
+        document.querySelectorAll('.skill-card, .project-card').forEach((card) => {
+            observer.observe(card);
+        });
+        
+        // Console warning (optional)
+        console.log('%c⚠️ CẢNH BÁO BẢO MẬT', 'color: red; font-size: 30px; font-weight: bold;');
+        console.log('%cViệc truy cập DevTools có thể vi phạm bảo mật!', 'color: orange; font-size: 16px;');
+        console.log('%cNội dung đã được ẩn để bảo vệ thông tin cá nhân.', 'color: yellow; font-size: 14px;');
+    </script>
+</body>
+</html>

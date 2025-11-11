@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <style>
+        body {transition: opacity ease-in 0.2s; } 
+        body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relative; } 
+    </style>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tiendung</title>
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    
+    <div id="loadingScreen" class="hidden">
+        <div class="loading-content">
+            <div class="loading-logo">tiendung</div>
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar" style="width: 100%;"></div>
+            </div>
+            <div class="progress-text" id="progressText">100%</div>
+            <button class="enter-button show" id="enterButton">
+                ⚠ CLICK ĐỂ TIẾP TỤC ⚠
+            </button>
+        </div>
+    </div>
+
+    <video id="bgImage" autoplay muted loop playsinline>
+        <source src="anhnen.mp4" type="video/mp4">
+    </video>
+    <div class="overlay"></div>
+    
+    <div class="snow" id="snow"></div>
+
+    <audio id="bgMusic" loop preload="auto">
+        <source src="nhacnen.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container show" id="mainContent">
+        <!-- SIDEBAR BÊN TRÁI -->
+        <aside class="sidebar">
+            <div class="avatar-container">
+                <img src="avatar.png" alt="avatar" class="avatar" onerror="this.src='https://i.pravatar.cc/150'">
+            </div>
+            
+            <h1>Nguyễn Tiến Dũng</h1>
+            <p class="subtitle">✨ Vibe Code làm vì đam mê ✨</p>
+            <p class="discord-tag">discord:tiendung_zzz</p>
+
+            <div class="social-icons">
+                <a href="https://github.com/hahuykhoi" target="_blank" title="GitHub">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="https://discord.gg/hcj93phcUz" target="_blank" title="Discord">
+                    <i class="fab fa-discord"></i>
+                </a>
+                <a href="https://www.facebook.com/tien.dung.nguyen.2008/" target="_blank" title="Facebook">
+                    <i class="fab fa-facebook"></i>
+                </a>
+            </div>
+        </aside>
+
+        <!-- CONTENT BÊN PHẢI -->
+        <main class="content">
+            <!-- Kỹ Năng Lập Trình -->
+            <div class="programming-skills">
+                <h3 style="font-size: 1.5em; margin-bottom: 20px; text-align: center; font-weight: 600;">💻 Kỹ Năng Lập Trình</h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">HTML</span>
+                    <span class="skill-tag">JavaScript</span>
+                    <span class="skill-tag">CSS</span>
+                </div>
+            </div>
+
+            <h2 class="section-title">Chuyên Môn & Kỹ Năng</h2>
+
+        <div class="skills-grid">
+            <div class="skill-card">
+                <span class="skill-icon">🚀</span>
+                <div class="skill-title">Full-Stack Development</div>
+                <p class="skill-desc">
+                    Xây dựng ứng dụng web hoàn chỉnh từ front-end đến back-end 
+                    với kiến trúc hiện đại và hiệu suất tối ưu.
+                </p>
+            </div>
+
+            <div class="skill-card">
+                <span class="skill-icon">🎨</span>
+                <div class="skill-title">UI/UX Design</div>
+                <p class="skill-desc">
+                    Thiết kế giao diện người dùng đẹp mắt, trực quan với trải 
+                    nghiệm mượt mà và hiệu ứng tuyệt đẹp.
+                </p>
+            </div>
+
+            <div class="skill-card">
+                <span class="skill-icon">⚡</span>
+                <div class="skill-title">Performance Optimization</div>
+                <p class="skill-desc">
+                    Tối ưu hóa tốc độ và hiệu suất ứng dụng, mang đến trải nghiệm 
+                    siêu nhanh cho người dùng.
+                </p>
+            </div>
+
+            <div class="skill-card">
+                <span class="skill-icon">🔧</span>
+                <div class="skill-title">Problem Solving</div>
+                <p class="skill-desc">
+                    Giải quyết mọi thách thức kỹ thuật với tư duy logic và 
+                    phương pháp tiếp cận sáng tạo.
+                </p>
+            </div>
+
+            <div class="skill-card">
+                <span class="skill-icon">📱</span>
+                <div class="skill-title">Responsive Design</div>
+                <p class="skill-desc">
+                    Phát triển giao diện hoàn hảo trên mọi thiết bị từ mobile 
+                    đến desktop với UX nhất quán.
+                </p>
+            </div>
+
+            <div class="skill-card">
+                <span class="skill-icon">💡</span>
+                <div class="skill-title">Innovation & Creativity</div>
+                <p class="skill-desc">
+                    Luôn cập nhật công nghệ mới nhất và áp dụng giải pháp đột phá 
+                    vào từng dự án.
+                </p>
+            </div>
+
+            <div class="skill-card">
+                <span class="skill-icon">🤖</span>
+                <div class="skill-title">AI-Powered Development</div>
+                <p class="skill-desc">
+                    Code 0%, Kỹ năng dùng AI 100%
+                </p>
+            </div>
+        </div>
+
+            <!-- DỰ ÁN NỔI BẬT -->
+            <h2 class="section-title" style="margin-top: 80px;">🎯 Dự Án Nổi Bật</h2>
+            
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <span class="skill-icon">🌐</span>
+                    <div class="skill-title">Website tạo câu hỏi về bản thân</div>
+                    <p class="skill-desc">
+                        Có thể tạo câu hỏi về bản thân, có thể chọn số lượng câu hỏi,
+                        có thể chọn số lượng câu trả lời, có thể chọn câu hỏi dạng nhập văn bản
+                        để bạn bè cảm thấy như thế nào về mình
+                    </p>
+                </div>
+
+                <div class="skill-card">
+                    <span class="skill-icon">🤖</span>
+                    <div class="skill-title">Discord Bot Đa Năng</div>
+                    <p class="skill-desc">
+                        Xây dựng bot Discord với nhiều tính năng như quản lý server, 
+                        mini games, music player, và moderation tools. Tích hợp AI để 
+                        chatbot thông minh, sử dụng Python với thư viện discord.py 
+                        và database MongoDB.
+                    </p>
+                </div>
+
+                <div class="skill-card">
+                    <span class="skill-icon">📊</span>
+                    <div class="skill-title">Phần mềm tạo tài khoản</div>
+                    <p class="skill-desc">
+                        Giúp tạo 1 số lượng tài khoản instagram với số lượng lớn mà bạn mong muốn
+                        Multi-platform - Hỗ trợ Instagram, TikTok, Facebook, Liên Quân, Hotmail
+                    </p>
+                </div>
+            </div>
+
+            <div style="margin: 80px 0 40px;">
+                <div class="glass-card">
+                    <h3 style="font-size: 2.2em; margin-bottom: 25px; font-weight: 600;">💫 Sẵn Sàng Hợp Tác</h3>
+                    <p style="font-size: 1.25em; line-height: 1.9; opacity: 0.9;">
+                        Đang tìm kiếm một developer tài năng cho dự án của bạn?<br>
+                        Hãy liên hệ và cùng nhau tạo nên điều tuyệt vời!
+                    </p>
+                </div>
+            </div>
+
+            <div class="footer">
+                <p>© 2025 TienDung. All rights reserved. Mõm hết trừ kỹ năng cuối cùng,source bú của mtien.qzz.io</p>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
