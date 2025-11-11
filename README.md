@@ -192,6 +192,138 @@ background: rgba(255, 255, 255, 0.12);
 
 ---
 
+## 🤖 AI PROMPT - Tạo Website Tương Tự
+
+Nếu bạn muốn tạo một website portfolio giống hệt như thế này, copy và paste prompt sau đây vào AI (ChatGPT, Claude, Cascade, v.v.):
+
+```
+Tạo cho tôi một website portfolio cá nhân với các tính năng sau:
+
+**Cấu trúc:**
+- 3 files: index.html, styles.css, script.js
+- Layout 2 cột: sidebar trái (thông tin cá nhân) + content phải (kỹ năng)
+- Responsive cho mobile/tablet/desktop
+
+**Màn hình Loading:**
+- Progress bar gradient (0-100%)
+- Logo với animation shimmer
+- Nút "CLICK ĐỂ TIẾP TỤC" xuất hiện khi xong
+- Gradient background: #667eea đến #764ba2
+
+**Background:**
+- Video background (hoặc ảnh) với overlay tối
+- Hiệu ứng tuyết rơi (80 bông tuyết với animation ngẫu nhiên)
+- Fixed position, z-index thấp
+
+**Sidebar (bên trái):**
+- Avatar tròn với border glow
+- Animation float (lên xuống mượt mà)
+- Tên + subtitle + discord tag
+- 3 icon social (GitHub, Discord, Facebook) với hover effect
+- Glass morphism: backdrop-filter blur, rgba background
+- Sticky position trên desktop, relative trên mobile
+
+**Content (bên phải):**
+1. **Programming Skills Tags:**
+   - Grid các tag: Python, HTML, JavaScript, CSS
+   - Hover: scale lên, đổi màu, animation shine
+   - Border gradient, backdrop blur
+
+2. **Section "Chuyên Môn & Kỹ Năng":**
+   - Title với underline gradient
+   - Grid 3 cột (1 cột trên mobile)
+   - 7 skill cards:
+     * Full-Stack Development 🚀
+     * UI/UX Design 🎨
+     * Performance Optimization ⚡
+     * Problem Solving 🔧
+     * Responsive Design 📱
+     * Innovation & Creativity 💡
+     * AI-Powered Development 🤖
+
+3. **Section "Dự Án Nổi Bật":**
+   - 3 project cards:
+     * Website Portfolio Cá Nhân 🌐
+     * Discord Bot Đa Năng 🤖
+     * Phần mềm tạo tài khoản 📊
+   - Mỗi card có title + description chi tiết
+
+4. **Section "Sẵn Sàng Hợp Tác":**
+   - Glass card lớn với text mời hợp tác
+   - Hover effect: 3D tilt
+
+5. **Footer:**
+   - Copyright text
+   - Background tối với border top
+
+**Hiệu ứng CSS:**
+- Glass morphism: rgba background + backdrop-filter blur
+- Hover cards: scale(1.05), translateY(-10px), glow shadow
+- 3D tilt effect khi di chuột (mousemove rotation)
+- Liquid move animation (radial gradient di chuyển)
+- Scroll fade-in cho skill cards (IntersectionObserver)
+- Smooth transitions (0.3-0.6s cubic-bezier)
+
+**JavaScript Features:**
+1. Loading screen với progress bar giả
+2. Click nút ENTER → hide loading, show content
+3. Tạo snowflakes động (80 bông, random position/size/speed)
+4. Scroll animation: cards fade in khi vào viewport
+5. Glass card 3D tilt effect (mousemove → rotateX/Y)
+6. Auto-play nhạc nền khi load (volume 40%, loop)
+7. Smooth scroll cho internal links
+
+**Audio:**
+- HTML5 <audio> tag với loop, preload="auto"
+- Volume mặc định: 0.4 (40%)
+- Tự động phát khi click "CLICK ĐỂ TIẾP TỤC"
+- Retry logic nếu browser block autoplay
+
+**Responsive Breakpoints:**
+- Desktop: sidebar 300px sticky, content flex:1
+- Tablet (max-width: 1024px): sidebar full width top, content full width
+- Mobile (max-width: 768px): 
+  * Grid 1 cột
+  * Font size nhỏ hơn
+  * Padding giảm
+  * Avatar 150px
+
+**Color Scheme:**
+- Primary gradient: #667eea → #764ba2
+- Accent gradient: #f093fb → #f5576c → #4facfe
+- Glass cards: rgba(255,255,255,0.08) với border rgba(255,255,255,0.2)
+- Text: white (#fff) với opacity 0.8-1.0
+- Shadows: rgba(0,0,0,0.3-0.5)
+
+**Fonts:**
+- Font family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif
+- Font Awesome 6.5.0 cho icons
+
+**Animations:**
+- Snowflake fall: translateY(0 → 100vh)
+- Float: translateY(0 → -15px → 0) trong 3s
+- Shimmer: opacity pulse
+- Gradient slide: background-position animation
+
+**Z-index Layers:**
+- Background video/image: -2
+- Overlay: -1
+- Main content: 1
+- Snowflakes: 1000
+- Loading screen: 10000
+
+Code phải clean, commented, và hoạt động ngay không cần chỉnh sửa thêm.
+```
+
+**Lưu ý:** Sau khi AI tạo xong, bạn cần:
+1. Thay thông tin cá nhân (tên, links, avatar)
+2. Thêm file nhạc `nhacnen.mp3` (nếu muốn)
+3. Thêm video/ảnh background `anhnen.mp4` hoặc `bg.jpg`
+4. Thêm avatar `avatar.png`
+5. Test trên nhiều trình duyệt
+
+---
+
 **Tạo bởi:** Cascade AI  
 **Ngày:** 11/11/2025  
 **Version:** 2.0 - Glass Morphism UI
