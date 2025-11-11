@@ -148,5 +148,43 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     });
 });
 
+// Activity Time Counter
+function updateActivityTime() {
+    // Start time: 11/11/2025 12:00:00 PM (UTC+7)
+    const startTime = new Date('2025-11-11T12:00:00+07:00');
+    const activityTimeElement = document.getElementById('activityTime');
+    
+    function updateTime() {
+        const now = new Date();
+        const diff = now - startTime;
+        
+        // Calculate time difference
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+        
+        // Format time string
+        let timeString = '';
+        if (days > 0) {
+            timeString = `${days} ngày ${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        } else {
+            timeString = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+        
+        activityTimeElement.textContent = `${timeString} đã trôi qua`;
+    }
+    
+    // Update immediately and then every second
+    updateTime();
+    setInterval(updateTime, 1000);
+}
+
+// Initialize activity timer when page loads
+document.addEventListener('DOMContentLoaded', function() {
+    updateActivityTime();
+});
+
 console.log('%c🎨 Portfolio Loaded Successfully!', 'color: #667eea; font-size: 20px; font-weight: bold;');
 console.log('%c🎵 Background music volume set to 40%', 'color: #764ba2; font-size: 14px;');
+console.log('%c⏱️ Activity timer started from 11/11/2025 12:00 PM', 'color: #43b581; font-size: 14px;');
