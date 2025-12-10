@@ -1,5 +1,5 @@
-// Loading Screen
-document.addEventListener('DOMContentLoaded', function() {
+// Loading Screen and intro interactions
+document.addEventListener('DOMContentLoaded', () => {
     const loadingScreen = document.getElementById('loadingScreen');
     const enterButton = document.getElementById('enterButton');
     const bgMusic = document.getElementById('bgMusic');
@@ -7,8 +7,20 @@ document.addEventListener('DOMContentLoaded', function() {
     const progressBar = document.getElementById('progressBar');
     const progressText = document.getElementById('progressText');
 
-    // Set initial volume to 40%
     bgMusic.volume = 0.4;
+
+    const playMusic = () => {
+        bgMusic.play()
+            .then(() => console.log('✅ Music started successfully'))
+            .catch(() => {
+                console.log('Retrying music playback...');
+                setTimeout(() => {
+                    bgMusic.play().catch(() => {
+                        console.log('Music autoplay blocked by browser. Click music button to play.');
+                    });
+                }, 120);
+            });
+    };
 
     // Simulate loading
     let progress = 0;
@@ -16,54 +28,34 @@ document.addEventListener('DOMContentLoaded', function() {
         if (progress < 100) {
             progress += Math.random() * 30;
             if (progress > 100) progress = 100;
-            progressBar.style.width = progress + '%';
-            progressText.textContent = Math.floor(progress) + '%';
+            progressBar.style.width = `${progress}%`;
+            progressText.textContent = `${Math.floor(progress)}%`;
         } else {
             clearInterval(loadInterval);
             enterButton.classList.add('show');
         }
     }, 100);
 
-    // Enter button click
-    enterButton.addEventListener('click', function() {
+    enterButton.addEventListener('click', () => {
         loadingScreen.classList.add('hidden');
         mainContent.classList.add('show');
-        
-        // Force play music with multiple attempts
-        const playMusic = () => {
-            bgMusic.play()
-                .then(() => {
-                    console.log('🎵 Music started successfully!');
-                })
-                .catch(e => {
-                    console.log('Retrying music playback...');
-                    // Retry after a short delay
-                    setTimeout(() => {
-                        bgMusic.play().catch(err => {
-                            console.log('Music autoplay blocked by browser. Click music button to play.');
-                        });
-                    }, 100);
-                });
-        };
-        
         playMusic();
-        
-        // Start snowflake animation
         createSnowflakes();
-        
-        // Animate skill cards on scroll
         animateOnScroll();
     });
     
     // Also try to play music on any user interaction
     const tryPlayMusic = () => {
         if (bgMusic.paused) {
-            bgMusic.play().catch(e => console.log('Waiting for user interaction...'));
+            bgMusic.play().catch(() => console.log('Waiting for user interaction...'));
         }
     };
     
     document.addEventListener('click', tryPlayMusic, { once: true });
     document.addEventListener('touchstart', tryPlayMusic, { once: true });
+
+    // Initialize activity timer when page loads
+    updateActivityTime();
 });
 
 // Create Snowflakes
@@ -74,7 +66,7 @@ function createSnowflakes() {
     for (let i = 0; i < numberOfFlakes; i++) {
         const snowflake = document.createElement('div');
         snowflake.className = 'snowflake';
-        snowflake.textContent = '❄';
+        snowflake.textContent = '✦';
         
         // Random position and animation
         snowflake.style.left = Math.random() * 100 + 'vw';
@@ -180,11 +172,6 @@ function updateActivityTime() {
     setInterval(updateTime, 1000);
 }
 
-// Initialize activity timer when page loads
-document.addEventListener('DOMContentLoaded', function() {
-    updateActivityTime();
-});
-
-console.log('%c🎨 Portfolio Loaded Successfully!', 'color: #667eea; font-size: 20px; font-weight: bold;');
-console.log('%c🎵 Background music volume set to 40%', 'color: #764ba2; font-size: 14px;');
+console.log('%c🚀 Portfolio loaded successfully!', 'color: #667eea; font-size: 20px; font-weight: bold;');
+console.log('%c🎧 Background music volume set to 40%', 'color: #764ba2; font-size: 14px;');
 console.log('%c⏱️ Activity timer started from 11/11/2025 12:00 PM', 'color: #43b581; font-size: 14px;');
